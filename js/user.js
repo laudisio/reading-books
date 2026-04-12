@@ -41,6 +41,10 @@ function renderTable(books) {
   emptyState.classList.add('hidden');
   resultsInfo.textContent = `${books.length} book(s) found.`;
 
+  books.sort((a, b) => {
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
+
   books.forEach((book) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `

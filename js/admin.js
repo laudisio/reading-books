@@ -58,6 +58,10 @@ function renderAdminTable(books) {
 
   adminEmptyState.classList.add("hidden");
 
+  books.sort((a, b) => {
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
+
   books.forEach((book) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
