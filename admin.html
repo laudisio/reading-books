@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books Tracker | Admin</title>
+  <link rel="icon" type="image/x-icon" href="./assets/book.png">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <h1>Admin Panel</h1>
+        <p class="subtitle">Add your completed books to your AWS database</p>
+      </div>
+      <nav>
+        <button class="button-link" onclick="login()">Login</button>
+        <button class="button-link" onclick="logout()">Logout</button>
+        <a class="nav-link" href="index.html">User</a>
+        <a class="nav-link active" href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-grid admin-grid">
+    <section class="card">
+      <h2>Add a new read book</h2>
+      <form id="bookForm" class="grid-form">
+        <div class="form-group form-group-full">
+          <label for="title">Book title</label>
+          <input type="text" id="title" required placeholder="e.g. Essentialism" />
+        </div>
+
+        <div class="form-group form-group-full">
+          <label for="author">Author</label>
+          <input type="text" id="author" required placeholder="e.g. Greg McKeown" />
+        </div>
+
+        <div class="form-group form-group-full">
+          <label for="readYear">Read year</label>
+          <input type="number" id="readYear" min="1900" max="2100" required placeholder="e.g. 2026" />
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+
+      <div id="adminFeedback" class="feedback hidden"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>Saved books</h2>
+          <p class="muted">Quick review of your current records</p>
+        </div>
+        <button id="reloadAdmin" class="btn btn-secondary">Refresh</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Author</th>
+              <th>Read year</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="adminEmptyState" class="empty-state hidden">
+        No books have been added yet.
+      </div>
+    </section>    
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

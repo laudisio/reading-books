@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books Tracker | User</title>
+  <link rel="icon" type="image/x-icon" href="./assets/book.png">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <h1>My Read Books - Rafael Laudisio dos Santos</h1>
+        <p class="subtitle">Browse and filter the books you have already read</p>
+      </div>
+      <nav>
+        <a class="nav-link active" href="index.html">User</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-grid">
+    <section class="card filters-card compact-card">
+      <div class="section-header compact-header">
+        <div>
+          <h2>Filters</h2>
+          <p class="muted">Search by book title, author, or reading year</p>
+        </div>
+      </div>
+
+      <form id="filtersForm" class="filters-form-inline">
+        <div class="form-group grow-2">
+          <label for="bookFilter">Book title</label>
+          <input type="text" id="bookFilter" placeholder="e.g. Atomic Habits" />
+        </div>
+
+        <div class="form-group grow-2">
+          <label for="authorFilter">Author</label>
+          <input type="text" id="authorFilter" placeholder="e.g. James Clear" />
+        </div>
+
+        <div class="form-group year-group compact-year">
+          <label for="yearFilter">Read year</label>
+          <input type="number" id="yearFilter" min="1900" max="2100" placeholder="2026" />
+        </div>
+
+        <div class="actions-row inline-actions">
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" id="clearFilters" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card table-card">
+      <div class="section-header">
+        <div>
+          <h2>Books found</h2>
+          <p id="resultsInfo" class="muted">Loading books...</p>
+        </div>
+        <button id="reloadBooks" class="btn btn-secondary">Reload</button>
+      </div>
+
+      <div id="userFeedback" class="feedback hidden"></div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Author</th>
+              <th style="width: 15%;">Read year</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        No books were found with the selected filters.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <span class="footer-text">
+          Powered by Rafael Laudisio dos Santos
+        </span>
+
+        <div class="footer-links">
+          <a href="https://github.com/laudisio" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/rafael-laudisio/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

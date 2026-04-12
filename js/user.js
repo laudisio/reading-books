@@ -1,0 +1,99 @@
+const { apiBaseUrl, endpoints } = window.APP_CONFIG;
+
+const booksTableBody = document.getElementById('booksTableBody');
+const filtersForm = document.getElementById('filtersForm');
+const clearFiltersBtn = document.getElementById('clearFilters');
+const reloadBooksBtn = document.getElementById('reloadBooks');
+const userFeedback = document.getElementById('userFeedback');
+const resultsInfo = document.getElementById('resultsInfo');
+const emptyState = document.getElementById('emptyState');
+
+function showFeedback(message, type = 'success') {
+  userFeedback.textContent = message;
+  userFeedback.className = `feedback ${type}`;
+  userFeedback.classList.remove('hidden');
+}
+
+function hideFeedback() {
+  userFeedback.className = 'feedback hidden';
+}
+
+function buildQueryString(filters) {
+  const params = new URLSearchParams();
+
+  if (filters.title) params.append('title', filters.title.trim());
+  if (filters.author) params.append('author', filters.author.trim());
+  if (filters.readYear) params.append('readYear', filters.readYear);
+
+  const queryString = params.toString();
+  return queryString ? `?${queryString}` : '';
+}
+
+function renderTable(books) {
+  booksTableBody.innerHTML = '';
+
+  if (!Array.isArray(books) || books.length === 0) {
+    emptyState.classList.remove('hidden');
+    resultsInfo.textContent = '0 book(s) found.';
+    return;
+  }
+
+  emptyState.classList.add('hidden');
+  resultsInfo.textContent = `${books.length} book(s) found.`;
+
+  books.forEach((book) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${book.title ?? '-'}</td>
+      <td>${book.author ?? '-'}</td>
+      <td><span class="badge">${book.readYear ?? '-'}</span></td>
+    `;
+    booksTableBody.appendChild(tr);
+  });
+}
+
+async function loadBooks(filters = {}) {
+  hideFeedback();
+  resultsInfo.textContent = 'Loading books...';
+  emptyState.classList.add('hidden');
+
+  try {
+    const queryString = buildQueryString(filters);
+    const response = await fetch(`${apiBaseUrl}${endpoints.books}${queryString}`);
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch books. Status ${response.status}`);
+    }
+
+    const data = await response.json();
+    const books = Array.isArray(data) ? data : data.items ?? [];
+    renderTable(books);
+  } catch (error) {
+    booksTableBody.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    resultsInfo.textContent = 'Error while fetching data.';
+    showFeedback('Could not load books. Check your AWS API URL in js/config.js.', 'error');
+    console.error(error);
+  }
+}
+
+filtersForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const filters = {
+    title: document.getElementById('bookFilter').value,
+    author: document.getElementById('authorFilter').value,
+    readYear: document.getElementById('yearFilter').value
+  };
+
+  loadBooks(filters);
+});
+
+clearFiltersBtn.addEventListener('click', () => {
+  filtersForm.reset();
+  loadBooks();
+});
+
+reloadBooksBtn.addEventListener('click', () => loadBooks());
+
+document.addEventListener('DOMContentLoaded', () => loadBooks());
