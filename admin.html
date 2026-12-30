@@ -2,71 +2,93 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
   <title>Books Tracker | Admin</title>
-  <link rel="icon" type="image/x-icon" href="./assets/book.png">
+  <link rel="icon" type="image/png" href="./assets/book.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-content">
-      <div>
-        <h1>Admin Panel</h1>
-        <p class="subtitle">Add your completed books to your AWS database</p>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <img src="./assets/book.png" alt="" />
+        </div>
+        <div class="brand-text">
+          <h1>Admin Panel</h1>
+          <p class="subtitle">Manage your read books</p>
+        </div>
       </div>
-      <nav>
-        <button class="button-link" onclick="login()">Login</button>
-        <button class="button-link" onclick="logout()">Logout</button>
-        <a class="nav-link" href="index.html">User</a>
-        <a class="nav-link active" href="admin.html">Admin</a>
-      </nav>
+
+      <div class="topbar-actions">
+        <div class="auth-controls">
+          <span id="authStatus" class="auth-pill">Not logged in</span>
+          <button id="loginBtn" class="btn btn-primary btn-compact" type="button" onclick="login()">Login</button>
+          <button id="logoutBtn" class="btn btn-secondary btn-compact" type="button" onclick="logout()">Logout</button>
+        </div>
+
+        <nav class="nav-pills" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">User</a>
+          <a class="nav-link active" href="admin.html">Admin</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main class="container page-grid admin-grid">
-    <section class="card">
-      <h2>Add a new read book</h2>
+    <section class="card admin-form-card">
+      <div class="section-header compact-header">
+        <div>
+          <h2>Add a new read book</h2>
+          <p class="muted">Save a completed book to your AWS database</p>
+        </div>
+      </div>
+
       <form id="bookForm" class="grid-form">
         <div class="form-group form-group-full">
           <label for="title">Book title</label>
-          <input type="text" id="title" required placeholder="e.g. Essentialism" />
+          <input type="text" id="title" required placeholder="e.g. Essentialism" autocomplete="off" />
         </div>
 
         <div class="form-group form-group-full">
           <label for="author">Author</label>
-          <input type="text" id="author" required placeholder="e.g. Greg McKeown" />
+          <input type="text" id="author" required placeholder="e.g. Greg McKeown" autocomplete="off" />
         </div>
 
         <div class="form-group form-group-full">
           <label for="readYear">Read year</label>
-          <input type="number" id="readYear" min="1900" max="2100" required placeholder="e.g. 2026" />
+          <input type="number" id="readYear" min="1900" max="2100" inputmode="numeric" required placeholder="e.g. 2026" />
         </div>
 
-        <div class="actions-row">
+        <div class="actions-row form-actions">
           <button type="submit" class="btn btn-primary">Save</button>
           <button type="reset" class="btn btn-secondary">Clear</button>
         </div>
       </form>
 
-      <div id="adminFeedback" class="feedback hidden"></div>
+      <div id="adminFeedback" class="feedback hidden" role="status"></div>
     </section>
 
-    <section class="card">
+    <section class="card table-card">
       <div class="section-header">
         <div>
           <h2>Saved books</h2>
-          <p class="muted">Quick review of your current records</p>
+          <p id="adminResultsInfo" class="muted">Quick review of your current records</p>
         </div>
-        <button id="reloadAdmin" class="btn btn-secondary">Refresh</button>
+        <button id="reloadAdmin" class="btn btn-secondary btn-compact" type="button">Refresh</button>
       </div>
 
       <div class="table-wrapper">
-        <table>
+        <table class="books-table">
           <thead>
             <tr>
               <th>Book</th>
               <th>Author</th>
-              <th>Read year</th>
+              <th class="col-year">Read year</th>
             </tr>
           </thead>
           <tbody id="adminTableBody"></tbody>
@@ -76,7 +98,20 @@
       <div id="adminEmptyState" class="empty-state hidden">
         No books have been added yet.
       </div>
-    </section>    
+    </section>
+
+    <footer class="footer admin-footer">
+      <div class="footer-content">
+        <span class="footer-text">
+          Powered by Rafael Laudisio dos Santos
+        </span>
+
+        <div class="footer-links">
+          <a href="https://github.com/laudisio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/rafael-laudisio/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
   </main>
 
   <script src="js/config.js"></script>
