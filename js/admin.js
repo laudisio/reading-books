@@ -43,20 +43,26 @@ function setLoggedInUi(isLoggedIn) {
   if (logoutBtn) logoutBtn.style.display = isLoggedIn ? "inline-flex" : "none";
   if (authStatus) {
     authStatus.textContent = isLoggedIn ? "Logged in" : "Not logged in";
+    authStatus.classList.toggle("is-logged-in", isLoggedIn);
   }
 }
 
 function renderAdminTable(books) {
   if (!adminTableBody || !adminEmptyState) return;
 
+  const adminResultsInfo = document.getElementById("adminResultsInfo");
   adminTableBody.innerHTML = "";
 
   if (!Array.isArray(books) || books.length === 0) {
     adminEmptyState.classList.remove("hidden");
+    if (adminResultsInfo) adminResultsInfo.textContent = "0 book(s) saved";
     return;
   }
 
   adminEmptyState.classList.add("hidden");
+  if (adminResultsInfo) {
+    adminResultsInfo.textContent = `${books.length} book(s) saved`;
+  }
 
   books.sort((a, b) => {
     return new Date(b.createdAt) - new Date(a.createdAt);
@@ -65,9 +71,9 @@ function renderAdminTable(books) {
   books.forEach((book) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td>${escapeHtml(book.title ?? "-")}</td>
-      <td>${escapeHtml(book.author ?? "-")}</td>
-      <td>${escapeHtml(String(book.readYear ?? "-"))}</td>
+      <td class="book-title-cell"><span class="mobile-sr-label">Book: </span>${escapeHtml(book.title ?? "-")}</td>
+      <td class="book-author-cell"><span class="mobile-sr-label">Author: </span>${escapeHtml(book.author ?? "-")}</td>
+      <td class="book-year-cell"><span class="mobile-sr-label">Read year: </span><span class="badge">${escapeHtml(String(book.readYear ?? "-"))}</span></td>
     `;
     adminTableBody.appendChild(tr);
   });

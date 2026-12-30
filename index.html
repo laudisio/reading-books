@@ -2,19 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
   <title>Books Tracker | User</title>
-  <link rel="icon" type="image/x-icon" href="./assets/book.png">
+  <link rel="icon" type="image/png" href="./assets/book.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-content">
-      <div>
-        <h1>My Read Books - Rafael Laudisio dos Santos</h1>
-        <p class="subtitle">Browse and filter the books you have already read</p>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <img src="./assets/book.png" alt="" />
+        </div>
+        <div class="brand-text">
+          <h1>My Read Books</h1>
+          <p class="subtitle">Rafael Laudisio dos Santos</p>
+        </div>
       </div>
-      <nav>
+
+      <nav class="nav-pills" aria-label="Primary navigation">
         <a class="nav-link active" href="index.html">User</a>
         <a class="nav-link" href="admin.html">Admin</a>
       </nav>
@@ -22,6 +32,21 @@
   </header>
 
   <main class="container page-grid">
+    <section class="stats-strip" aria-label="Reading summary">
+      <div class="stat-card">
+        <span class="stat-label">Books</span>
+        <strong id="statTotalBooks" class="stat-value">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Authors</span>
+        <strong id="statTotalAuthors" class="stat-value">—</strong>
+      </div>
+      <div class="stat-card stat-card-accent">
+        <span class="stat-label">Years</span>
+        <strong id="statTotalYears" class="stat-value">—</strong>
+      </div>
+    </section>
+
     <section class="card filters-card compact-card">
       <div class="section-header compact-header">
         <div>
@@ -31,19 +56,19 @@
       </div>
 
       <form id="filtersForm" class="filters-form-inline">
-        <div class="form-group grow-2">
+        <div class="form-group filter-title-group">
           <label for="bookFilter">Book title</label>
-          <input type="text" id="bookFilter" placeholder="e.g. Atomic Habits" />
+          <input type="text" id="bookFilter" placeholder="e.g. Atomic Habits" autocomplete="off" />
         </div>
 
-        <div class="form-group grow-2">
+        <div class="form-group filter-author-group">
           <label for="authorFilter">Author</label>
-          <input type="text" id="authorFilter" placeholder="e.g. James Clear" />
+          <input type="text" id="authorFilter" placeholder="e.g. James Clear" autocomplete="off" />
         </div>
 
         <div class="form-group year-group compact-year">
           <label for="yearFilter">Read year</label>
-          <input type="number" id="yearFilter" min="1900" max="2100" placeholder="2026" />
+          <input type="number" id="yearFilter" min="1900" max="2100" inputmode="numeric" placeholder="2026" />
         </div>
 
         <div class="actions-row inline-actions">
@@ -59,18 +84,18 @@
           <h2>Books found</h2>
           <p id="resultsInfo" class="muted">Loading books...</p>
         </div>
-        <button id="reloadBooks" class="btn btn-secondary">Reload</button>
+        <button id="reloadBooks" class="btn btn-secondary btn-compact" type="button">Reload</button>
       </div>
 
-      <div id="userFeedback" class="feedback hidden"></div>
+      <div id="userFeedback" class="feedback hidden" role="status"></div>
 
       <div class="table-wrapper">
-        <table>
+        <table class="books-table">
           <thead>
             <tr>
               <th>Book</th>
               <th>Author</th>
-              <th style="width: 15%;">Read year</th>
+              <th class="col-year">Read year</th>
             </tr>
           </thead>
           <tbody id="booksTableBody"></tbody>
@@ -89,12 +114,11 @@
         </span>
 
         <div class="footer-links">
-          <a href="https://github.com/laudisio" target="_blank">GitHub</a>
-          <a href="https://www.linkedin.com/in/rafael-laudisio/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/laudisio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/rafael-laudisio/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </footer>
-
   </main>
 
   <script src="js/config.js"></script>

@@ -7,6 +7,35 @@ const reloadBooksBtn = document.getElementById('reloadBooks');
 const userFeedback = document.getElementById('userFeedback');
 const resultsInfo = document.getElementById('resultsInfo');
 const emptyState = document.getElementById('emptyState');
+const statTotalBooks = document.getElementById('statTotalBooks');
+const statTotalAuthors = document.getElementById('statTotalAuthors');
+const statTotalYears = document.getElementById('statTotalYears');
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+function updateStats(books) {
+  const list = Array.isArray(books) ? books : [];
+  if (statTotalBooks) statTotalBooks.textContent = String(list.length);
+  if (statTotalAuthors) {
+    const authors = new Set(
+      list.map((b) => (b.author ?? '').trim().toLowerCase()).filter(Boolean)
+    );
+    statTotalAuthors.textContent = String(authors.size);
+  }
+  if (statTotalYears) {
+    const years = new Set(
+      list.map((b) => b.readYear).filter((y) => y !== null && y !== undefined && y !== '')
+    );
+    statTotalYears.textContent = String(years.size);
+  }
+}
 
 function showFeedback(message, type = 'success') {
   userFeedback.textContent = message;
@@ -31,6 +60,7 @@ function buildQueryString(filters) {
 
 function renderTable(books) {
   booksTableBody.innerHTML = '';
+  updateStats(books);
 
   if (!Array.isArray(books) || books.length === 0) {
     emptyState.classList.remove('hidden');
@@ -48,9 +78,9 @@ function renderTable(books) {
   books.forEach((book) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${book.title ?? '-'}</td>
-      <td>${book.author ?? '-'}</td>
-      <td><span class="badge">${book.readYear ?? '-'}</span></td>
+      <td class="book-title-cell"><span class="mobile-sr-label">Book: </span>${escapeHtml(book.title ?? '-')}</td>
+      <td class="book-author-cell"><span class="mobile-sr-label">Author: </span>${escapeHtml(book.author ?? '-')}</td>
+      <td class="book-year-cell"><span class="mobile-sr-label">Read year: </span><span class="badge">${escapeHtml(String(book.readYear ?? '-'))}</span></td>
     `;
     booksTableBody.appendChild(tr);
   });
