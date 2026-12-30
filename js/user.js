@@ -78,9 +78,9 @@ function renderTable(books) {
   books.forEach((book) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td class="book-title-cell">${escapeHtml(book.title ?? '-')}</td>
-      <td class="book-author-cell">${escapeHtml(book.author ?? '-')}</td>
-      <td class="book-year-cell"><span class="badge">${escapeHtml(String(book.readYear ?? '-'))}</span></td>
+      <td class="book-title-cell"><span class="mobile-sr-label">Book: </span>${escapeHtml(book.title ?? '-')}</td>
+      <td class="book-author-cell"><span class="mobile-sr-label">Author: </span>${escapeHtml(book.author ?? '-')}</td>
+      <td class="book-year-cell"><span class="mobile-sr-label">Read year: </span><span class="badge">${escapeHtml(String(book.readYear ?? '-'))}</span></td>
     `;
     booksTableBody.appendChild(tr);
   });
