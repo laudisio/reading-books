@@ -435,7 +435,7 @@ textarea:focus {
 .table-wrapper {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  overflow: hidden;
+  overflow-x: auto;
   background: rgba(15, 23, 42, 0.55);
 }
 
@@ -485,10 +485,12 @@ textarea:focus {
 .book-title-cell {
   font-weight: 600;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .book-author-cell {
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .book-year-cell {
