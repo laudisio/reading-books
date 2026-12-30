@@ -658,9 +658,14 @@ textarea:focus {
   }
 
   .nav-link {
-    padding: 6px 12px;
-    font-size: 0.82rem;
-    min-height: 34px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    min-height: 44px;
+  }
+
+  .btn-compact {
+    min-height: 44px;
+    padding: 10px 14px;
   }
 
   .page-grid {
